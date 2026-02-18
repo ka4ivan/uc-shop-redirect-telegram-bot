@@ -5,29 +5,9 @@ import os
 from aiogram import Bot, Dispatcher, Router
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
-from aiogram.filters import CommandStart
-from aiogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
+from bot.handlers.start import router as start_router
 
 router = Router()
-
-
-@router.message(CommandStart())
-async def start_handler(message: Message):
-    keyboard = InlineKeyboardMarkup(
-        inline_keyboard=[
-            [
-                InlineKeyboardButton(
-                    text="🌐 Відкрити сайт",
-                    url="https://example.com"
-                )
-            ]
-        ]
-    )
-
-    await message.answer(
-        "👋 Вітаю!\nНатисни кнопку нижче, щоб перейти на сайт.",
-        reply_markup=keyboard
-    )
 
 
 async def main():
@@ -44,6 +24,7 @@ async def main():
 
     dp = Dispatcher()
     dp.include_router(router)
+    dp.include_router(start_router)
 
     logging.info("Bot started")
 
