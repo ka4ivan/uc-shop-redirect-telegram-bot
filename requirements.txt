@@ -1,0 +1,4 @@
+aiogram==3.*
+python-dotenv==1.*
+asyncpg==0.31.*
+watchfiles==1.1.1

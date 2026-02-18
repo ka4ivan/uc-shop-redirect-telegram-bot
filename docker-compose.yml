@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: .
+    container_name: ${COMPOSE_PROJECT_NAME}-bot
+    restart: always
+    env_file:
+      - .env
+    networks:
+      - bot-network
+
+volumes:
+  postgres_data:
+
+networks:
+  bot-network:
+    driver: bridge
